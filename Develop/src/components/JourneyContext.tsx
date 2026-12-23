@@ -9,8 +9,6 @@ type CurtainPhase = 'idle' | 'closing' | 'opening';
 type JourneyContextValue = { openProject: (slug: string) => void };
 const JourneyContext = createContext<JourneyContextValue | null>(null);
 
-export const TOUR_STORAGE_KEY = 'bart-guided-project';
-
 export function JourneyProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -24,12 +22,6 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
       const route = `/projects/${slug}`;
       if (timer.current) clearTimeout(timer.current);
       target.current = route;
-      try {
-        if (reduced) sessionStorage.removeItem(TOUR_STORAGE_KEY);
-        else sessionStorage.setItem(TOUR_STORAGE_KEY, slug);
-      } catch {
-        /* Private browsing can disable storage. */
-      }
       if (reduced) {
         router.push(route);
         return;

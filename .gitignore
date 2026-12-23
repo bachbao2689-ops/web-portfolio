@@ -1,9 +1,11 @@
 # Local-only workspace folders (never publish to GitHub)
 .agents/
+AGENTS.md
 Guideline/
 Design_Assets/
 Xoa_file/
 docs/
+Font/
 
 # Dependencies
 node_modules/
@@ -37,3 +39,9 @@ Develop/.env*.local
 .vercel
 tmp/
 translate-*.js
+
+# Local offline preview
+index.html
+Preview/
+Source hình/
+Style Liquid Glass Metal/

@@ -26,7 +26,40 @@ export const projects: Project[] = [
     closing: ['A colorful', 'journey.'], closing_vi: ['Hành trình', 'đầy màu sắc.'],
     context: 'Nestlé P’tit needed a cohesive visual language to unify its packaging, social media, and motion assets for the Vietnam market, establishing a natural, child-friendly identity.', context_vi: 'Nestlé P’tit cần một ngôn ngữ hình ảnh nhất quán để đồng bộ bao bì, truyền thông mạng xã hội và các ấn phẩm chuyển động tại thị trường Việt Nam, nhằm xây dựng một định vị thương hiệu tự nhiên, gần gũi với trẻ em.',
     cover: art('nestle-ptit/cover', 'Nestlé P’tit campaign with yogurt, banana and blue character'),
-    stages: [panel('The product world', 'A blue sky, a green landscape and recognisable ingredients establish a fresh, welcoming mood.', 'nestle-ptit/overview'), panel('From image to pack', 'The character, product cues and colour palette carry through to the packaging.', 'nestle-ptit/packaging'), panel('A story in frames', 'Sequential frames introduce the product before bringing the campaign message into focus.', 'nestle-ptit/motion')],
+    stages: [
+      panel(
+        'Context',
+        'Nestlé P’tit is a premium baby nutrition brand loved and trusted by mothers worldwide. Putting quality first, the product is specially crafted for young children from carefully selected, pure, and child-friendly ingredients.',
+        'nestle-ptit/overview',
+        undefined,
+        'Bối cảnh',
+        'Nestlé P’tit là nhãn hiệu cao cấp dành cho bé, được yêu thích và tin dùng bởi các mẹ trên toàn thế giới. Đặt chất lượng lên hàng đầu, sản phẩm được thiết kế đặc biệt dành riêng cho trẻ nhỏ, tuyển chọn từ những thành phần chất lượng cao, nguyên chất và thân thiện.'
+      ),
+      panel(
+        'The idea',
+        'Inspired by the insight “Don’t let sugar dull your child’s palate”—introducing sweets too early can make children resist vegetables and become overly sensitive to sugar. Pure yogurt introduces a gentle, refreshing tang that supports healthy growth.',
+        'nestle-ptit/packaging',
+        undefined,
+        'Ý tưởng',
+        'Lấy cảm hứng từ câu nói “Đừng để đường làm lu mờ vị giác của con” — cho bé ăn đồ ngọt quá sớm sẽ khiến bé lười ăn rau củ và nhạy cảm quá mức với đường. Sữa chua nguyên chất giúp bé làm quen với vị chua nhẹ, thanh mát, hỗ trợ sức khỏe phát triển bền vững.'
+      ),
+      panel(
+        'Execution',
+        'Rolled out across Social Media and E-Commerce platforms. Through clean baby-food storytelling, families tried and trusted the product—marking the beginning of its journey as a go-to safe choice for young children.',
+        'nestle-ptit/motion',
+        undefined,
+        'Triển khai',
+        'Được lan tỏa đồng bộ trên kênh Social Media và nền tảng E-Commerce. Thông qua truyền thông thực phẩm sạch cho bé, các gia đình đã trực tiếp sử dụng, trải nghiệm và tin tưởng — khởi đầu hành trình trở thành lựa chọn thực phẩm an toàn cho trẻ nhỏ.'
+      ),
+      panel(
+        'Results',
+        'Banana and Natural flavors were warmly welcomed and widely sold within the first two weeks, generating strong positive sentiment and follower growth across social channels—making the limited launch so successful that full store-shelf distribution is planned for next year.',
+        'nestle-ptit/social',
+        undefined,
+        'Kết quả đạt được',
+        'Vị chuối và Vị tự nhiên được chào đón và bán rộng rãi ngay trong 2 tuần đầu với nhiều phản hồi tích cực trên các kênh truyền thông. Tình cảm dành cho thương hiệu cùng lượt theo dõi Social Media tăng vọt; đợt ra mắt phiên bản giới hạn thành công đến mức dự kiến phủ sản lượng đầy đủ trên kệ hàng vào năm tới.'
+      ),
+    ],
     gallery: [panel('Packaging', 'Product mockups and the unfolded packaging design, presented together.', 'nestle-ptit/packaging'), panel('Motion storyboard', 'Two sequences shown frame by frame using the supplied storyboard stills.', 'nestle-ptit/motion'), panel('Social post', 'Hero posts lead into supporting product and educational content.', 'nestle-ptit/social')],
   },
   {
@@ -38,7 +71,32 @@ export const projects: Project[] = [
     impact: 'Increased event registrations by 35% compared to the previous year.', impact_vi: 'Tăng 35% số lượng đăng ký tham gia sự kiện so với năm trước.',
     closing: ['The race', 'continues.'], closing_vi: ['Đường đua', 'tiếp diễn.'],
     cover: art('milo-erun/cover', 'MILO ERUN runners emerging from a phone into an island landscape'),
-    stages: [panel('The campaign idea', 'The familiar MILO green becomes the setting for a dynamic running scene.', 'milo-erun/overview'), panel('Building the scene', 'The phone, landscape, island and photographed runners are the core visual elements.', 'milo-erun/elements'), panel('Made tangible', 'Certificates and medals carry the same identity beyond the screen.', 'milo-erun/print')],
+    stages: [
+      panel(
+        'The idea',
+        '“Active Vietnam” — Rather than focusing solely on milk for height or physical health, MILO positions itself as a companion delivering lasting energy for children to build willpower through sports.',
+        'milo-erun/overview',
+        undefined,
+        'Ý tưởng',
+        '“Năng Động Việt Nam” — Thay vì chỉ tập trung vào việc uống sữa để tăng chiều cao hay sức khỏe, MILO định vị mình là người đồng hành cung cấp năng lượng bền bỉ để trẻ rèn luyện ý chí thông qua thể thao.'
+      ),
+      panel(
+        'Execution',
+        'Launched with omnichannel communication and a “buy milk to redeem a running KIT” mechanic, followed by on-ground experience days with safe short tracks, free milk stations, and family activities—culminating in films celebrating kids’ perseverance and sports equipment donations to schools.',
+        'milo-erun/elements',
+        undefined,
+        'Triển khai',
+        'Bắt đầu bằng truyền thông đa kênh và cơ chế kích cầu “mua sữa đổi bộ KIT chạy bộ”, tiếp nối là ngày hội trải nghiệm thực tế với đường chạy ngắn an toàn, trạm tiếp sữa miễn phí và hoạt động gắn kết gia đình. Cuối cùng, MILO vinh danh nỗ lực của trẻ qua thước phim cảm hứng và tặng dụng cụ thể thao cho trường học.'
+      ),
+      panel(
+        'Results',
+        'Attracted 80,000+ registrations across 5km and 7km distances nationwide, 10,000+ social media engagements, and 100,000+ products consumed—cementing MILO’s #1 position in school sports and shifting parents’ mindset toward nurturing lasting perseverance.',
+        'milo-erun/print',
+        undefined,
+        'Kết quả đạt được',
+        'Thu hút hơn 80.000+ lượt đăng ký (2 cự ly 5km và 7km) trên khắp cả nước, 10.000+ hưởng ứng trên social media và 100.000+ sản phẩm được tiêu thụ — củng cố vị thế thương hiệu số 1 gắn liền với thể thao học đường và thay đổi nhận thức phụ huynh về rèn luyện ý chí bền bỉ cho con.'
+      ),
+    ],
     gallery: [panel('Visual elements', 'Landscape elements and talent photography used in the campaign composition.', 'milo-erun/elements'), panel('Certificate & medal', 'The print and event applications follow the campaign key visual.', 'milo-erun/print'), panel('Social post', 'A six-post system connects launch, rewards, event information and participation.', 'milo-erun/social')],
   },
   {
@@ -50,7 +108,32 @@ export const projects: Project[] = [
     impact: 'Elevated brand perception, resulting in a 40% boost in pre-orders.', impact_vi: 'Nâng tầm hình ảnh thương hiệu, giúp tăng 40% lượng đặt hàng trước.',
     closing: ['Pure skin,', 'pure light.'], closing_vi: ['Làn da', 'toả sáng.'],
     cover: art('skinology/cover', 'Skinology skincare products styled with soft light and warm backgrounds'),
-    stages: [panel('Concept & combinations', 'Native, clean and focused visual directions create different ways to tell the product story.', 'skinology/overview'), panel('Frame by frame', 'An overhead composition becomes a sequence of product and prop arrangements.', 'skinology/stopmotion'), panel('In everyday life', 'Ingredients, colour and light bring the products into a tactile setting.', 'skinology/lifestyle')],
+    stages: [
+      panel(
+        'Context',
+        'In a digital era where imagery defines advertising presence, recognizing the pivotal moment to challenge generational stereotypes around beauty standards.',
+        'skinology/overview',
+        undefined,
+        'Bối cảnh',
+        'Vào thời đại kỹ thuật số khi hình ảnh mang lại vị thế cho quảng cáo, nhận ra thời điểm quan trọng phải đối mặt với những định kiến về tiêu chuẩn vẻ đẹp của các thế hệ.'
+      ),
+      panel(
+        'The idea',
+        'Cosmetics embody creativity, refinement, and care to craft authentic portrayals of women. To make the brand approachable, realistic and detail-focused product imagery brings each formula directly to viewers to build genuine trust.',
+        'skinology/stopmotion',
+        undefined,
+        'Ý tưởng',
+        'Mỹ phẩm là biểu tượng của phái đẹp, mang cảm hứng sáng tạo, tinh tế và chỉn chu để tạo nên loạt hình ảnh chân thực về phụ nữ. Để dễ dàng tiếp cận, bộ ảnh đưa hình ảnh thực tế và tỉ mỉ từng chi tiết sản phẩm đến người xem nhằm xây dựng sự tin tưởng và chân thực.'
+      ),
+      panel(
+        'Results',
+        'After 9+ months and over 300+ photographs shot, the collection was embraced by 14,000+ women and across Social Media—resonating not only with women in their twenties, but also older audiences and men.',
+        'skinology/lifestyle',
+        undefined,
+        'Kết quả đạt được',
+        'Sau hơn 9 tháng chiến dịch và hơn 300+ bức ảnh được chụp, sản phẩm được đón nhận bởi hơn 14.000 phụ nữ cùng các kênh Social Media — thu hút đông đảo không chỉ phụ nữ tuổi đôi mươi, mà cả người lớn tuổi và nam giới cùng hưởng ứng.'
+      ),
+    ],
     gallery: [panel('Stop-motion frames', 'The original sequence stays together, preserving its rhythm from left to right.', 'skinology/stopmotion'), panel('Lifestyle', 'An asymmetrical photo collage, following the arrangement in the portfolio.', 'skinology/lifestyle'), panel('Step skincare', 'A structured grid turns individual products into clear skincare routines.', 'skinology/steps')],
   },
   {
@@ -86,7 +169,32 @@ export const projects: Project[] = [
     impact: 'Successfully launched the new product line to 1M+ targeted parents.', impact_vi: 'Tiếp cận thành công hơn 1 triệu phụ huynh mục tiêu trong chiến dịch ra mắt.',
     closing: ['A natural', 'finish.'], closing_vi: ['Đúc kết', 'tự nhiên.'],
     cover: art('gerber/cover', 'Gerber and Nestlé P’tit feeding boxes with fruit letterforms'),
-    stages: [panel('A natural beginning', 'Real ingredients become the starting point for a friendly visual language.', 'gerber/overview'), panel('Letters with flavour', 'Fruit and vegetable typography gives each side of the box its own character.', 'gerber/packaging'), panel('Ready for launch', 'The packaging identity extends into a family of campaign posts.', 'gerber/social')],
+    stages: [
+      panel(
+        'The idea',
+        '“Natural beginnings”: Using real photography of vegetables and fruits (carrots, greens, oranges, blueberries...). This warm, natural approach helps babies and mothers connect directly with real ingredients.',
+        'gerber/overview',
+        undefined,
+        'Ý tưởng',
+        '“Khởi đầu tự nhiên”: Sử dụng hình ảnh thực tế của các loại rau củ, trái cây (cà rốt, rau, cam, việt quất...). Cách tiếp cận này tạo sự thân thiện và tự nhiên giúp bé cùng các bà mẹ làm quen với nguyên liệu thực tế.'
+      ),
+      panel(
+        'Execution',
+        'Packaging turns real fruits and vegetables into playful letterforms, paired with milestone tracking stickers on the corner. A trustworthy blue base combined with vibrant natural ingredient colors communicates safety and deliciousness.',
+        'gerber/packaging',
+        undefined,
+        'Triển khai',
+        'Mẫu bao bì sử dụng rau củ quả để tạo chữ, ở góc có dán sticker theo dõi cột mốc cho bé. Tông màu xanh tin cậy phối cùng các sắc màu rực rỡ từ nguyên liệu tự nhiên, truyền tải thông điệp về sự an toàn và ngon miệng (“ăn giỏi”).'
+      ),
+      panel(
+        'Results',
+        'Achieved 230K engagements in 1 month, 10K photo shares from mothers, and 50+ prominent mom influencers amplifying the clean-farm, real-fruit message.',
+        'gerber/social',
+        undefined,
+        'Kết quả đạt được',
+        'Đạt 230K tương tác trong 1 tháng, 10K lượt các mẹ chia sẻ hình ảnh và 50+ hot moms nổi tiếng đồng hành lan tỏa thông điệp Nông trại sạch & Vị trái cây tự nhiên.'
+      ),
+    ],
     gallery: [panel('Packaging system', 'Front, back and side panels together show the complete packaging system.', 'gerber/packaging'), panel('Social campaign', 'Launch messages and product combinations share the blue, cream and ingredient palette.', 'gerber/social')],
   },
   {
@@ -98,7 +206,32 @@ export const projects: Project[] = [
     impact: 'Drove a 30% growth in online sales through engaging food visuals.', impact_vi: 'Thúc đẩy doanh số bán hàng trực tuyến tăng 30% nhờ hình ảnh ẩm thực cuốn hút.',
     closing: ['A flavorful', 'ending.'], closing_vi: ['Hương vị', 'đọng lại.'],
     cover: art('maggi/cover', 'Bạn & Maggi key visual with sauces and plated food'),
-    stages: [panel('The campaign story', 'The product range and a shared-meal setting establish the campaign message.', 'maggi/overview'), panel('Across the shelf', 'The central composition adapts into promotional banners and commerce modules.', 'maggi/social'), panel('Food in focus', 'Ingredients, hands and dishes tell the food story through photographs.', 'maggi/food-process')],
+    stages: [
+      panel(
+        'The idea',
+        'Transforming Maggi’s role from a kitchen seasoning into a “partner” empowering women toward financial independence—teaching not only cooking, but also business skills to create lasting community value.',
+        'maggi/overview',
+        undefined,
+        'Ý tưởng',
+        'Chuyển đổi vai trò của Maggi từ một gia vị trong bếp thành một “người cộng sự” giúp phụ nữ tự chủ kinh tế. Chiến dịch không chỉ dạy nấu ăn mà còn dạy cách kinh doanh, từ đó tạo ra giá trị bền vững cho cộng đồng.'
+      ),
+      panel(
+        'Execution',
+        'Multi-platform training via offline and online classes (large-scale cooking, financial management, food safety, appetizing food photography), paired with resource grants—stalls, brand identity kits, and seed capital—for women with standout business ideas.',
+        'maggi/social',
+        undefined,
+        'Triển khai',
+        'Đào tạo đa nền tảng qua các lớp học thực tế và trực tuyến (kỹ năng nấu nướng số lượng lớn, quản lý tài chính, vệ sinh an toàn thực phẩm, cách chụp ảnh món ăn thu hút khách), kết hợp trao tặng các gói hỗ trợ nguồn lực (quầy kệ, bộ nhận diện thương hiệu, vốn) cho những phụ nữ có ý tưởng kinh doanh xuất sắc.'
+      ),
+      panel(
+        'Results',
+        'Over 16,000 women nationwide trained and inspired to start businesses; won the Grand Prix at the Vietnam Creative Advertising Awards 2023; Brand Love surged as Maggi made a tangible difference for families.',
+        'maggi/food-process',
+        undefined,
+        'Kết quả đạt được',
+        'Hơn 16.000 phụ nữ trên khắp cả nước được đào tạo và truyền cảm hứng khởi nghiệp; giành giải Grand Prix tại Giải thưởng Quảng cáo Sáng tạo Việt Nam 2023; chỉ số yêu thích thương hiệu (Brand Love) tăng vọt.'
+      ),
+    ],
     gallery: [panel('Social & e-commerce', 'The main visual sits alongside its promotional adaptations.', 'maggi/social'), panel('From preparation…', 'A three-column sequence follows ingredients, cooking and plating.', 'maggi/food-process'), panel('…to the final plate', 'The finished dishes form a companion grid.', 'maggi/food-final'), panel('Campaign banner', 'The same visual language in a horizontal format.', 'maggi/banner'), ...[1,2,3,4].map(n => panel(`Voucher / 0${n}`, 'Offer modules from the campaign artwork.', `maggi/voucher-${n}` as keyof typeof assets))],
   },
   {
@@ -109,7 +242,7 @@ export const projects: Project[] = [
     client: 'Phùng Ân', role: 'Art Director', role_vi: 'Giám đốc Nghệ thuật',
     impact: 'Sold out the limited edition Mid-Autumn gift sets within 3 weeks.', impact_vi: 'Cháy hàng toàn bộ bộ quà tặng Trung Thu phiên bản giới hạn trong 3 tuần.',
     closing: ['Tradition', 'lives on.'], closing_vi: ['Dấu ấn', 'lưu truyền.'],
-    cover: art('ganh-hoi/page-1', 'Gánh Hội Mid-Autumn gift collection cover'),
+    cover: art('ganh-hoi/cover', 'Gánh Hội Mid-Autumn gift collection cover'),
     stages: [panel('The story of craft', 'The collection opens with its cultural references and the hands behind the objects.', 'ganh-hoi/page-2'), panel('Made by hand', 'A collage of making, materials and detail introduces the craft process.', 'ganh-hoi/page-4'), panel('A gift, considered', 'Photography and packaging bring the story together in a tangible object.', 'ganh-hoi/page-12')],
     gallery: [panel('Gánh Mùa', 'The first gift composition in the collection.', 'ganh-hoi/page-5', 'portrait'), panel('Gánh Hoa', 'Colour and material in the second composition.', 'ganh-hoi/page-6', 'portrait'), panel('Gánh Mật', 'A companion composition in the editorial system.', 'ganh-hoi/page-7', 'portrait'), panel('Tặng phẩm nghệ nhân', 'The handmade objects and their details.', 'ganh-hoi/page-8', 'portrait'), panel('Objects in hand', 'A photographic pause within the story.', 'ganh-hoi/page-9', 'portrait'), panel('Colour & material', 'The Hũ Xu Xê colour palette.', 'ganh-hoi/page-10', 'portrait'), panel('Trà & bánh', 'Tea and mooncakes complete the gift ritual.', 'ganh-hoi/page-11', 'portrait'), panel('The gift box', 'Packaging photography from the editorial.', 'ganh-hoi/page-12', 'portrait'), panel('Brand applications', 'The identity across tags, bags and boxes.', 'ganh-hoi/page-18', 'portrait'), panel('The handmade detail', 'A close look at the woven material.', 'ganh-hoi/page-20', 'portrait')],
   },
@@ -117,7 +250,7 @@ export const projects: Project[] = [
 export const chapters = [
   { id: 'overview', label: 'Overview', label_vi: 'Tổng quan', hint: 'Every story starts somewhere.', hint_vi: 'Mọi câu chuyện đều có khởi đầu.' },
   { id: 'idea', label: 'The idea', label_vi: 'Ý tưởng', hint: 'Find the idea behind the image.', hint_vi: 'Tìm ý tưởng đằng sau hình ảnh.' },
-  { id: 'direction', label: 'Visual story', label_vi: 'Câu chuyện', hint: 'Scroll through the visual story.', hint_vi: 'Khám phá câu chuyện hình ảnh.' },
+  { id: 'direction', label: 'About project', label_vi: 'Về dự án', hint: 'Explore the story behind this project.', hint_vi: 'Khám phá câu chuyện đằng sau dự án.' },
   { id: 'process', label: 'The collection', label_vi: 'Bộ sưu tập', hint: 'Take a closer look at the work.', hint_vi: 'Nhìn gần hơn vào tác phẩm.' },
   { id: 'outcome', label: 'The outcome', label_vi: 'Kết quả', hint: 'One idea, across every touchpoint.', hint_vi: 'Một ý tưởng, xuyên suốt mọi điểm chạm.' },
   { id: 'next-project', label: 'Up next', label_vi: 'Tiếp theo', hint: 'There is another story waiting.', hint_vi: 'Một câu chuyện khác đang chờ.' },

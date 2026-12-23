@@ -1,34 +1,87 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { useMotionPreference } from './MotionPreference';
 
-export default function FollowMascot({ lookLeft = false }: { lookLeft?: boolean }) {
+const SPRING_CONFIG = { stiffness: 260, damping: 24, mass: 0.45 };
+const MAX_PUPIL_X = 3.6;
+const MAX_PUPIL_Y = 3.2;
+const BLINK_INTERVAL_MS = 3000;
+const BLINK_DURATION_MS = 220;
+
+export default function FollowMascot({ lookLeft = false, blink = false }: { lookLeft?: boolean; blink?: boolean }) {
   const { reduced } = useMotionPreference();
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [autoBlink, setAutoBlink] = useState(false);
+
+  const baseOffset = lookLeft ? -1.5 : 1.5;
+  const targetX = useMotionValue(baseOffset);
+  const targetY = useMotionValue(0);
+  const pupilX = useSpring(targetX, SPRING_CONFIG);
+  const pupilY = useSpring(targetY, SPRING_CONFIG);
 
   useEffect(() => {
     if (reduced) {
-      setMousePos({ x: 0, y: 0 });
+      targetX.set(baseOffset);
+      targetY.set(0);
+      pupilX.jump(baseOffset);
+      pupilY.jump(0);
       return;
     }
-    const handleMouse = (e: MouseEvent) => {
-      setMousePos({
-        x: (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1,
-        y: (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1,
-      });
+
+    targetX.set(baseOffset);
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const svg = svgRef.current;
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const dx = e.clientX - centerX;
+      const dy = e.clientY - centerY;
+      const angle = Math.atan2(dy, dx);
+      const distance = Math.min(1, Math.hypot(dx, dy) / 220);
+
+      targetX.set(Math.cos(angle) * distance * MAX_PUPIL_X);
+      targetY.set(Math.sin(angle) * distance * MAX_PUPIL_Y);
     };
-    window.addEventListener('mousemove', handleMouse, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouse);
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, [reduced, baseOffset, targetX, targetY, pupilX, pupilY]);
+
+  useEffect(() => {
+    if (reduced) {
+      setAutoBlink(false);
+      return;
+    }
+
+    let timeoutId: number | undefined;
+    const intervalId = window.setInterval(() => {
+      setAutoBlink(true);
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(() => {
+        setAutoBlink(false);
+      }, BLINK_DURATION_MS);
+    }, BLINK_INTERVAL_MS);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.clearTimeout(timeoutId);
+    };
   }, [reduced]);
 
-  const baseOffset = lookLeft ? -1.5 : 1.5;
-  const pupilX = reduced ? baseOffset : baseOffset + mousePos.x * 2.5;
-  const pupilY = reduced ? 0 : mousePos.y * 2.5;
+  const isBlinking = !reduced && (blink || autoBlink);
+
+  const blinkTransition = reduced
+    ? { duration: 0 }
+    : { duration: BLINK_DURATION_MS / 1000, times: [0, 0.45, 1], ease: 'easeInOut' as const };
 
   return (
-    <svg className="mascot-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <svg ref={svgRef} className="mascot-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
       <g>
         <path
           fill="#2d2519"
@@ -40,25 +93,45 @@ export default function FollowMascot({ lookLeft = false }: { lookLeft?: boolean 
         />
 
         {/* Left Eye */}
-        <circle fill="#fff" cx="37.35" cy="68.76" r="7.58" />
-        <motion.circle
+        <motion.ellipse
+          fill="#fff"
+          cx="37.35"
+          cy="68.76"
+          rx="7.58"
+          initial={false}
+          animate={{ ry: isBlinking ? [7.58, 0.35, 7.58] : 7.58 }}
+          transition={blinkTransition}
+        />
+        <motion.ellipse
           fill="#0c192b"
           cx="37.11"
           cy="70.89"
-          r="2.81"
-          animate={{ x: pupilX, y: pupilY }}
-          transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 200, damping: 20 }}
+          rx="2.81"
+          style={{ x: pupilX, y: pupilY }}
+          initial={false}
+          animate={{ ry: isBlinking ? [2.81, 0.15, 2.81] : 2.81 }}
+          transition={blinkTransition}
         />
 
         {/* Right Eye */}
-        <circle fill="#fff" cx="68.7" cy="73.23" r="7.58" />
-        <motion.circle
+        <motion.ellipse
+          fill="#fff"
+          cx="68.7"
+          cy="73.23"
+          rx="7.58"
+          initial={false}
+          animate={{ ry: isBlinking ? [7.58, 0.35, 7.58] : 7.58 }}
+          transition={blinkTransition}
+        />
+        <motion.ellipse
           fill="#0c192b"
           cx="67.46"
           cy="75.24"
-          r="2.81"
-          animate={{ x: pupilX, y: pupilY }}
-          transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 200, damping: 20 }}
+          rx="2.81"
+          style={{ x: pupilX, y: pupilY }}
+          initial={false}
+          animate={{ ry: isBlinking ? [2.81, 0.15, 2.81] : 2.81 }}
+          transition={blinkTransition}
         />
       </g>
     </svg>

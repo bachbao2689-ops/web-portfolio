@@ -12,11 +12,8 @@ import FollowMascot from './FollowMascot';
 import ProjectImage from './ProjectImage';
 import { LanguageToggle, useLanguage } from './LanguageContext';
 import { MotionToggle, useMotionPreference } from './MotionPreference';
-import { TOUR_STORAGE_KEY, useJourney } from './JourneyContext';
+import { useJourney } from './JourneyContext';
 import GuideDialog from './GuideDialog';
-
-const TOUR_STOPS = [1, 2, 4];
-type TourStatus = 'manual' | 'intro' | 'tour' | 'paused';
 
 function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const { reduced } = useMotionPreference();
@@ -51,11 +48,13 @@ function DirectionSequence({ project, onOpen }: { project: Project; onOpen: (ima
     return () => query.removeEventListener('change', update);
   }, []);
 
+  const stageCount = project.stages.length;
+
   useMotionValueEvent(scrollYProgress, 'change', (value) => {
-    if (!compact) setPhase(Math.min(2, Math.floor(value * 3)));
+    if (!compact) setPhase(Math.min(stageCount - 1, Math.floor(value * stageCount)));
   });
 
-  const stage = project.stages[phase];
+  const stage = project.stages[phase] ?? project.stages[0];
   function jump(index: number) {
     if (compact) {
       setPhase(index);
@@ -64,14 +63,20 @@ function DirectionSequence({ project, onOpen }: { project: Project; onOpen: (ima
     if (!ref.current) return;
     const start = ref.current.getBoundingClientRect().top + window.scrollY;
     const distance = ref.current.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: start + distance * ((index + 0.08) / 3), behavior: reduced ? 'instant' : 'smooth' });
+    window.scrollTo({ top: start + distance * ((index + 0.08) / stageCount), behavior: reduced ? 'instant' : 'smooth' });
   }
 
   return (
-    <section className="direction-sequence" id="direction" ref={ref} aria-label={isVi ? 'Câu chuyện hình ảnh 3 chương' : 'Visual story in three chapters'}>
+    <section
+      className="direction-sequence"
+      id="direction"
+      ref={ref}
+      data-stages={stageCount}
+      aria-label={isVi ? `Về dự án — ${stageCount} phần` : `About project in ${stageCount} parts`}
+    >
       <div className="direction-sticky">
         <div className="sequence-top mono">
-          <span>02 / {isVi ? 'Câu chuyện hình ảnh' : 'Visual story'}</span>
+          <span>02 / {isVi ? 'Về dự án' : 'About project'}</span>
           <span>
             {compact
               ? isVi
@@ -170,21 +175,20 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
   const [active, setActive] = useState(0);
   const [percent, setPercent] = useState(0);
   const [artOpen, setArtOpen] = useState<Artwork | null>(null);
-  const [guideOpen, setGuideOpen] = useState(false);
-  const [tourStatus, setTourStatus] = useState<TourStatus>('manual');
-  const [tourStep, setTourStep] = useState(0);
-  const [pauseCountdown, setPauseCountdown] = useState(7);
-  const pendingTour = useRef<boolean | null>(null);
-  const pauseCard = useRef<HTMLDivElement>(null);
+  const [openGuide, setOpenGuide] = useState<'floating' | 'contact' | null>(null);
+  const floatingGuideRef = useRef<HTMLDivElement>(null);
+  const contactGuideRef = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [anchor, setAnchor] = useState({ x: '51vw', y: '20vh' });
+  const [viewport, setViewport] = useState({ w: 1440, h: 900 });
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
   const glyphAnchors = [
-    { x: '51vw', y: '20vh' },
-    { x: '7vw', y: '38vh' },
-    { x: '88vw', y: '25vh' },
-    { x: '87vw', y: '63vh' },
-    { x: '70vw', y: '23vh' },
-    { x: '9vw', y: '52vh' },
+    { xRatio: 0.51, yRatio: 0.2 },
+    { xRatio: 0.07, yRatio: 0.38 },
+    { xRatio: 0.88, yRatio: 0.25 },
+    { xRatio: 0.87, yRatio: 0.63 },
+    { xRatio: 0.7, yRatio: 0.23 },
+    { xRatio: 0.09, yRatio: 0.52 },
   ];
 
   useEffect(() => {
@@ -197,6 +201,7 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
 
   useEffect(() => {
     let frame = 0;
+    lastScrollYRef.current = Math.max(0, window.scrollY);
     function update() {
       frame = 0;
       const marker = window.innerHeight * 0.44;
@@ -205,8 +210,25 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
         if ((document.getElementById(chapter.id)?.getBoundingClientRect().top ?? Infinity) <= marker) current = index;
       });
       setActive(current);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      setViewport((prev) => (prev.w === vw && prev.h === vh ? prev : { w: vw, h: vh }));
+      const currentY = Math.max(0, window.scrollY);
+      if (currentY <= 84) {
+        setHeaderHidden(false);
+        lastScrollYRef.current = currentY;
+      } else {
+        const delta = currentY - lastScrollYRef.current;
+        if (delta > 8) {
+          setHeaderHidden(true);
+          lastScrollYRef.current = currentY;
+        } else if (delta < -6) {
+          setHeaderHidden(false);
+          lastScrollYRef.current = currentY;
+        }
+      }
       const height = document.documentElement.scrollHeight - window.innerHeight;
-      setPercent(Math.max(0, Math.min(100, Math.round((window.scrollY / Math.max(1, height)) * 100))));
+      setPercent(Math.max(0, Math.min(100, Math.round((currentY / Math.max(1, height)) * 100))));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -221,11 +243,6 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
     };
   }, []);
 
-  useEffect(() => {
-    setAnchor(glyphAnchors[active]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active]);
-
   const goTo = useCallback(
     (index: number) => {
       const section = document.getElementById(chapters[index].id);
@@ -236,72 +253,6 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
     },
     [reduced]
   );
-
-  useEffect(() => {
-    if (pendingTour.current === null) {
-      try {
-        pendingTour.current = sessionStorage.getItem(TOUR_STORAGE_KEY) === project.slug;
-        if (pendingTour.current) sessionStorage.removeItem(TOUR_STORAGE_KEY);
-      } catch {
-        pendingTour.current = false;
-      }
-    }
-    if (reduced) {
-      pendingTour.current = false;
-      return;
-    }
-    if (!pendingTour.current) return;
-    setTourStep(0);
-    setTourStatus('intro');
-    const start = setTimeout(() => setTourStatus('tour'), 1650);
-    return () => clearTimeout(start);
-  }, [project.slug, reduced]);
-
-  useEffect(() => {
-    if (tourStatus !== 'tour') return;
-    const move = setTimeout(() => goTo(TOUR_STOPS[tourStep]), 180);
-    const next = setTimeout(() => {
-      if (tourStep === TOUR_STOPS.length - 1) setTourStatus('manual');
-      else setTourStep((step) => step + 1);
-    }, tourStep === 0 ? 4200 : 5000);
-    return () => {
-      clearTimeout(move);
-      clearTimeout(next);
-    };
-  }, [goTo, tourStatus, tourStep]);
-
-  useEffect(() => {
-    if (tourStatus !== 'tour') return;
-    const interrupt = () => setTourStatus('paused');
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setTourStatus('manual');
-      else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(event.key)) interrupt();
-    };
-    window.addEventListener('wheel', interrupt, { passive: true });
-    window.addEventListener('touchmove', interrupt, { passive: true });
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('wheel', interrupt);
-      window.removeEventListener('touchmove', interrupt);
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [tourStatus]);
-
-  useEffect(() => {
-    if (tourStatus !== 'paused') return;
-    setPauseCountdown(7);
-    pauseCard.current?.querySelector('button')?.focus();
-    const countdown = setInterval(() => setPauseCountdown((value) => Math.max(0, value - 1)), 1000);
-    const finish = setTimeout(() => setTourStatus('manual'), 7000);
-    return () => {
-      clearInterval(countdown);
-      clearTimeout(finish);
-    };
-  }, [tourStatus]);
-
-  useEffect(() => {
-    if (reduced && tourStatus !== 'manual') setTourStatus('manual');
-  }, [reduced, tourStatus]);
 
   useEffect(() => {
     if (artOpen) {
@@ -315,12 +266,23 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
     dialog.current?.close();
   }, [artOpen]);
 
+  const activeAnchor = glyphAnchors[active] ?? glyphAnchors[0];
+  const gutter = Math.max(16, viewport.w * 0.04);
+  const guideMinX = gutter;
+  const guideMaxX = Math.max(guideMinX, viewport.w - 74 - 58);
+  const guideMinY = 86;
+  const guideMaxY = Math.max(guideMinY, viewport.h - 78);
+  const guideX = Math.round(Math.max(guideMinX, Math.min(guideMaxX, viewport.w * (reduced ? 0.88 : activeAnchor.xRatio))));
+  const guideY = Math.round(Math.max(guideMinY, Math.min(guideMaxY, viewport.h * (reduced ? 0.25 : activeAnchor.yRatio))));
+  const guideSide = guideX > viewport.w / 2 ? 'left' : 'right';
+  const guideV = guideY > viewport.h / 2 ? 'up' : 'down';
+
   return (
     <main className={`story-page ${active === 4 ? 'chapter-dark' : ''}`}>
       <a className="skip-link" href="#idea">
         {isVi ? 'Nhảy đến nội dung' : 'Skip to project story'}
       </a>
-      <header className="story-header">
+      <header className="story-header" data-hidden={headerHidden ? 'true' : 'false'}>
         <Link href="/" className="wordmark" aria-label="BART home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="wordmark-logo" src={assetPath('/assets/logo.svg')} alt="BART" />
@@ -525,10 +487,25 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
                 <ArrowUpRight size={18} />
               </a>
             </div>
-            <button type="button" className="story-contact-mascot" onClick={() => setGuideOpen(true)} aria-label={isVi ? 'Hỏi BART' : 'Ask BART'}>
-              <FollowMascot lookLeft />
-              <span className="mono">{isVi ? 'Hỏi mình nhé' : 'Ask me anything'}</span>
-            </button>
+            <div ref={contactGuideRef} className="story-contact-mascot-anchor">
+              <button
+                type="button"
+                className="story-contact-mascot"
+                onClick={() => setOpenGuide((prev) => (prev === 'contact' ? null : 'contact'))}
+                aria-label={isVi ? 'Hỏi BART' : 'Ask BART'}
+                aria-expanded={openGuide === 'contact'}
+              >
+                <FollowMascot lookLeft />
+                <span className="mono">{isVi ? 'Hỏi mình nhé' : 'Ask me anything'}</span>
+              </button>
+              <GuideDialog
+                open={openGuide === 'contact'}
+                onClose={() => setOpenGuide(null)}
+                project={project}
+                placement="up"
+                anchorRef={contactGuideRef}
+              />
+            </div>
           </div>
           <footer className="story-footer">
             <Link href="/" className="wordmark" aria-label="BART home">
@@ -558,105 +535,40 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
         ))}
       </nav>
       <motion.div
-        className={`story-guide ${tourStatus === 'manual' ? '' : 'is-touring'}`.trim()}
-        animate={reduced ? { x: '88vw', y: '25vh' } : { x: anchor.x, y: anchor.y }}
+        ref={floatingGuideRef}
+        className="story-guide"
+        data-side={guideSide}
+        data-v={guideV}
+        animate={{ x: guideX, y: guideY }}
         transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 52, damping: 15 }}
       >
         <button
           type="button"
-          onClick={() => {
-            if (tourStatus === 'tour' || tourStatus === 'intro') {
-              if (tourStep === TOUR_STOPS.length - 1) setTourStatus('manual');
-              else {
-                setTourStatus('tour');
-                setTourStep((step) => step + 1);
-              }
-            } else {
-              setGuideOpen(true);
-            }
-          }}
-          aria-label={
-            tourStatus === 'manual'
-              ? isVi
-                ? 'Hỏi BART về dự án'
-                : 'Ask BART about this project'
-              : isVi
-                ? 'Điểm dừng tiếp theo'
-                : 'Next tour stop'
-          }
+          onClick={() => setOpenGuide((prev) => (prev === 'floating' ? null : 'floating'))}
+          aria-expanded={openGuide === 'floating'}
+          aria-label={isVi ? 'Hỏi BART về dự án' : 'Ask BART about this project'}
         >
           <span className="guide-bubble">
-            {tourStatus === 'intro'
-              ? isVi
-                ? 'Mình dẫn bạn qua 3 điểm dừng. Sẵn sàng chưa?'
-                : 'I’ll show you three quick stops. Ready?'
-              : tourStatus === 'tour'
-                ? isVi
-                  ? `Điểm dừng ${tourStep + 1} / ${TOUR_STOPS.length} · Nhấn để tiếp tục`
-                  : `Stop ${tourStep + 1} / ${TOUR_STOPS.length} · Tap to continue`
-                : isVi
-                  ? 'Nhấn để hỏi mình về dự án.'
-                  : 'Tap me for quick answers.'}
+            {isVi && chapters[active]?.hint_vi
+              ? chapters[active].hint_vi
+              : chapters[active]?.hint ?? (isVi ? 'Nhấn để hỏi mình về dự án.' : 'Tap me for quick answers.')}
           </span>
           <span className="story-guide-avatar">
-            <FollowMascot lookLeft={parseFloat(anchor.x) > 50} />
+            <FollowMascot lookLeft={guideSide === 'left'} />
           </span>
         </button>
+        <GuideDialog
+          open={openGuide === 'floating'}
+          onClose={() => setOpenGuide(null)}
+          project={project}
+          placement={guideV}
+          anchorRef={floatingGuideRef}
+        />
       </motion.div>
       <div className="story-utilities">
         <span className="reading-count mono">{String(percent).padStart(3, '0')} / 100</span>
         <MotionToggle />
       </div>
-      {(tourStatus === 'intro' || tourStatus === 'tour') && (
-        <div className="tour-controls">
-          <span className="mono">
-            {isVi ? 'BART đang dẫn đường' : 'BART is guiding'} · 0{tourStep + 1} / 0{TOUR_STOPS.length}
-          </span>
-          <button type="button" onClick={() => setTourStatus('manual')}>
-            ESC · {isVi ? 'Thoát tour' : 'Exit tour'}
-          </button>
-        </div>
-      )}
-      {tourStatus === 'paused' && (
-        <div className="tour-interruption" role="presentation">
-          <div
-            ref={pauseCard}
-            className="tour-interruption-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="tour-interruption-title"
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') setTourStatus('manual');
-              if (event.key === 'Tab') {
-                const buttons = pauseCard.current?.querySelectorAll('button');
-                if (!buttons?.length) return;
-                if (event.shiftKey && document.activeElement === buttons[0]) {
-                  event.preventDefault();
-                  buttons[buttons.length - 1].focus();
-                } else if (!event.shiftKey && document.activeElement === buttons[buttons.length - 1]) {
-                  event.preventDefault();
-                  buttons[0].focus();
-                }
-              }
-            }}
-          >
-            <span className="mono">BART / {isVi ? 'Quyền điều khiển' : 'Your call'}</span>
-            <h2 id="tour-interruption-title">{isVi ? 'BART đang dẫn tour.' : 'BART is mid-tour.'}</h2>
-            <p>
-              {isVi
-                ? 'Bạn muốn tự cuộn? Tour sẽ dừng và quyền điều khiển trở lại với bạn.'
-                : 'Want to scroll on your own? That ends the tour and hands you the wheel.'}
-            </p>
-            <button className="tour-stop" type="button" onClick={() => setTourStatus('manual')}>
-              <span>{isVi ? 'Dừng tour — để tôi tự cuộn' : 'Stop the tour — I’ll scroll'}</span>
-              <span className="tour-countdown">{pauseCountdown}</span>
-            </button>
-            <button className="tour-resume" type="button" onClick={() => setTourStatus('tour')}>
-              <span>{isVi ? 'Tiếp tục tour' : 'Keep riding'}</span>
-            </button>
-          </div>
-        </div>
-      )}
       <dialog
         className="art-dialog"
         ref={dialog}
@@ -681,7 +593,6 @@ export default function ProjectStory({ project, nextProject }: { project: Projec
           </>
         )}
       </dialog>
-      <GuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} project={project} />
     </main>
   );
 }

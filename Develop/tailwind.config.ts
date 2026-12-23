@@ -8,6 +8,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-acumin)', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+      },
       colors: {
         yellow: "#fff58b",
         ink: "#13140f",
